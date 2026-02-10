@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Propuesta Especial</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #ffeef2;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: center;
+      }
+
+      h1 {
+        color: #d63384;
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+      }
+
+      /* Contenedor de botones para que no choquen al inicio */
+      .container {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        height: 200px; /* Espacio para que el botón NO se mueva */
+      }
+
+      button {
+        padding: 15px 35px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+
+      #si {
+        background-color: #ff4d6d;
+        color: white;
+        position: relative;
+        z-index: 1; /* El botón SI siempre visible */
+      }
+
+      #si:hover {
+        transform: scale(1.1);
+        background-color: #ff758f;
+      }
+
+      #no {
+        background-color: #adb5bd;
+        color: white;
+        position: absolute; /* Esto permite el movimiento libre */
+        left: 60%; /* Lo alejamos del botón SI al inicio */
+        top: 0;
+        transition: 0.1s; /* Para que el salto sea rápido */
+      }
+
+      .gif {
+        width: 180px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      src="cefd97828f823d23e3ecae8639b88246.jpg"
+      alt="Cute Kitty"
+      class="gif"
+    />
+
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+
+    <div class="container">
+      <button id="si">¡SÍ!</button>
+      <button id="no">No</button>
+    </div>
+
+    <script>
+      const btnNo = document.querySelector('#no')
+      const btnSi = document.querySelector('#si')
+
+      // Función para mover el botón NO a cualquier parte de la pantalla
+      btnNo.addEventListener('mouseover', function () {
+        // Calculamos posiciones aleatorias restando el tamaño del botón para que no se salga de la pantalla
+        const x = Math.random() * (window.innerWidth - btnNo.clientWidth)
+        const y = Math.random() * (window.innerHeight - btnNo.clientHeight)
+
+        btnNo.style.position = 'fixed' // Cambiamos a fixed para que se mueva por TODA la pantalla
+        btnNo.style.left = x + 'px'
+        btnNo.style.top = y + 'px'
+      })
+
+      btnSi.addEventListener('click', function () {
+        alert('¡YEEEI! Sabía que dirías que sí. 🥰 ¡Nos vemos el 14!')
+        // TIP: Puedes cambiar este alert por una redirección a una foto de ustedes
+      })
+    </script>
+  </body>
+</html>
